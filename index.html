@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Niche — Marketplace Performance Digest</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#0A0A0A; --gray-700:#3A3A3A; --gray-500:#6B6B6B; --gray-300:#C4C4C4;
+  --gray-100:#F0F0F0; --gray-50:#F7F7F7; --white:#FFFFFF;
+  --border:#E8E8E8; --border-dk:#D0D0D0;
+  --green:#1A7F5A; --green-bg:#F0FBF5;
+  --red:#C0392B; --red-bg:#FEF2F0;
+  --amber:#B45309; --amber-bg:#FFFBEB;
+  --amazon:#E07B00; --flipkart:#1A5CC8; --blinkit:#8A7200;
+  --zepto:#5B1FA8; --instamart:#B84D0A;
+  --moxie:#8B2252; --gush:#1A4A7A;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#fff;color:#0A0A0A;font-family:'Geist',sans-serif;font-size:13px;min-height:100vh;}
+.shell{max-width:1180px;margin:0 auto;padding:0 28px 80px;}
+
+/* TOPBAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:20px 0 18px;border-bottom:1.5px solid #0A0A0A;margin-bottom:28px;}
+.tl{display:flex;align-items:center;gap:14px;}
+.logo-sq{width:28px;height:28px;background:#0A0A0A;display:flex;align-items:center;justify-content:center;font-family:'Geist Mono',monospace;font-size:10px;color:#fff;}
+.brand-name{font-size:14px;font-weight:600;letter-spacing:-0.01em;}
+.dv{width:1px;height:18px;background:#D0D0D0;}
+.tb-lbl{font-family:'Geist Mono',monospace;font-size:10px;color:#6B6B6B;letter-spacing:0.06em;text-transform:uppercase;}
+.tr{display:flex;align-items:center;gap:8px;}
+.live-tag{display:flex;align-items:center;gap:5px;border:1px solid #0A0A0A;padding:4px 10px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.05em;}
+.live-dot{width:5px;height:5px;background:#1A7F5A;border-radius:50%;animation:blink 2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.date-tag{font-family:'Geist Mono',monospace;font-size:10px;color:#6B6B6B;}
+.icon-btn{background:#fff;border:1px solid #D0D0D0;padding:5px 12px;font-family:'Geist Mono',monospace;font-size:10px;color:#3A3A3A;cursor:pointer;transition:all .15s;letter-spacing:0.04em;display:flex;align-items:center;gap:5px;}
+.icon-btn:hover{background:#0A0A0A;color:#fff;border-color:#0A0A0A;}
+.edit-btn{background:#0A0A0A;color:#fff;border:1px solid #0A0A0A;padding:5px 12px;font-family:'Geist Mono',monospace;font-size:10px;cursor:pointer;transition:opacity .15s;letter-spacing:0.04em;}
+.edit-btn:hover{opacity:.75;}
+.spin{animation:rot .7s linear;}
+@keyframes rot{to{transform:rotate(360deg);}}
+
+/* DOW BANNER */
+.dow-banner{background:#FFFBEB;border:1px solid #FDE68A;border-left:3px solid #B45309;padding:11px 16px;margin-bottom:24px;display:flex;gap:10px;opacity:0;animation:fu .4s ease forwards .05s;}
+.dow-text{font-size:12px;color:#B45309;line-height:1.5;}
+.dow-text strong{font-weight:600;}
+
+/* HERO */
+.hero{margin-bottom:28px;opacity:0;animation:fu .4s ease forwards .08s;}
+.hero-eye{font-family:'Geist Mono',monospace;font-size:10px;color:#6B6B6B;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;}
+.hero-title{font-family:'Instrument Serif',serif;font-size:clamp(30px,4vw,50px);font-weight:400;line-height:1.08;letter-spacing:-0.02em;}
+.hero-title em{font-style:italic;color:#3A3A3A;}
+
+/* BRAND TABS */
+.brand-row{display:flex;gap:8px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid #E8E8E8;opacity:0;animation:fu .4s ease forwards .12s;}
+.brand-tab{display:flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid #D0D0D0;cursor:pointer;transition:all .15s;font-size:12px;font-weight:500;color:#6B6B6B;background:#fff;}
+.brand-tab:hover{border-color:#0A0A0A;color:#0A0A0A;}
+.brand-tab.active{background:#0A0A0A;color:#fff;border-color:#0A0A0A;}
+.b-dot{width:8px;height:8px;border-radius:50%;border:1.5px solid;}
+.brand-count{font-family:'Geist Mono',monospace;font-size:9px;opacity:0.6;margin-left:2px;}
+
+/* NARRATIVE */
+.narrative{background:#F7F7F7;border:1px solid #E8E8E8;border-left:3px solid #0A0A0A;padding:18px 20px;margin-bottom:24px;opacity:0;animation:fu .4s ease forwards .15s;}
+.narr-lbl{font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.1em;color:#6B6B6B;text-transform:uppercase;margin-bottom:10px;}
+.narr-lbl::before{content:'⚡ ';}
+.narr-text{font-size:13px;line-height:1.75;}
+.narr-text strong{font-weight:600;}
+.fg{color:#1A7F5A;font-weight:500;}
+.fr{color:#C0392B;font-weight:500;}
+.fa{color:#B45309;font-weight:500;}
+
+/* KPI ROW */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#E8E8E8;border:1px solid #E8E8E8;margin-bottom:24px;opacity:0;animation:fu .4s ease forwards .18s;}
+.kpi{background:#fff;padding:20px 18px;position:relative;overflow:hidden;}
+.kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--kc,#0A0A0A);}
+.kpi-lbl{font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.09em;color:#6B6B6B;text-transform:uppercase;margin-bottom:10px;}
+.kpi-val{font-family:'Instrument Serif',serif;font-size:28px;font-weight:400;line-height:1;margin-bottom:8px;}
+.kpi-delta{font-family:'Geist Mono',monospace;font-size:10px;line-height:1.4;}
+.kpi-delta.up{color:#1A7F5A;} .kpi-delta.dn{color:#C0392B;} .kpi-delta.warn{color:#B45309;} .kpi-delta.neu{color:#6B6B6B;}
+
+/* PLATFORM TABS */
+.platform-tabs{display:flex;margin-bottom:20px;border:1px solid #D0D0D0;width:fit-content;opacity:0;animation:fu .4s ease forwards .2s;}
+.ptab{display:flex;align-items:center;gap:6px;padding:7px 14px;border-right:1px solid #D0D0D0;cursor:pointer;transition:all .15s;font-size:11px;font-weight:500;color:#6B6B6B;background:#fff;}
+.ptab:last-child{border-right:none;}
+.ptab:hover{background:#F7F7F7;color:#0A0A0A;}
+.ptab.active{background:#0A0A0A;color:#fff;}
+.ptab-dot{width:6px;height:6px;border-radius:50%;}
+.ptab-na{opacity:.3;cursor:not-allowed;}
+.ptab-na:hover{background:#fff;color:#6B6B6B;}
+
+/* MAIN GRID */
+.main-grid{display:grid;grid-template-columns:1fr 300px;gap:1px;background:#E8E8E8;border:1px solid #E8E8E8;margin-bottom:24px;opacity:0;animation:fu .4s ease forwards .22s;}
+.card{background:#fff;padding:22px;}
+.card-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;}
+.card-title{font-size:13px;font-weight:600;letter-spacing:-0.01em;}
+.card-sub{font-family:'Geist Mono',monospace;font-size:10px;color:#6B6B6B;margin-top:3px;}
+.legend{display:flex;gap:14px;}
+.leg{display:flex;align-items:center;gap:5px;font-family:'Geist Mono',monospace;font-size:10px;color:#6B6B6B;}
+.leg-line{width:16px;height:2px;border-radius:1px;}
+
+/* PLATFORM CHIPS */
+.plat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.pchip{background:#F7F7F7;border:1px solid #E8E8E8;padding:6px 12px;flex:1;min-width:100px;}
+.pchip-lbl{font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.08em;color:#6B6B6B;text-transform:uppercase;margin-bottom:4px;}
+.pchip-val{font-size:12px;font-weight:500;}
+
+/* SVG CHART */
+.chart-wrap{width:100%;}
+.csVG{width:100%;height:155px;}
+.gl{stroke:#E8E8E8;stroke-width:1;stroke-dasharray:3,4;}
+.al{font-family:'Geist Mono',monospace;font-size:9px;fill:#6B6B6B;}
+.cl{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.ca{opacity:.06;}
+.cp{cursor:pointer;}
+
+/* PLATFORM BREAKDOWN */
+.pb-item{padding:12px 0;border-bottom:1px solid #E8E8E8;}
+.pb-item:last-child{border-bottom:none;padding-bottom:0;}
+.pb-item:first-child{padding-top:0;}
+.pb-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.pb-name{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;}
+.pb-icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;}
+.pb-val{font-family:'Instrument Serif',serif;font-size:16px;}
+.pb-bg{height:2px;background:#F0F0F0;margin-bottom:4px;}
+.pb-bar{height:100%;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.pb-sub{font-family:'Geist Mono',monospace;font-size:9px;color:#6B6B6B;}
+
+/* BOTTOM GRID */
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#E8E8E8;border:1px solid #E8E8E8;opacity:0;animation:fu .4s ease forwards .26s;}
+
+/* ANOMALY */
+.anom-item{padding:14px 0;border-bottom:1px solid #E8E8E8;}
+.anom-item:first-child{padding-top:0;}
+.anom-item:last-child{border-bottom:none;padding-bottom:0;}
+.anom-badge{font-family:'Geist Mono',monospace;font-size:9px;font-weight:500;padding:2px 7px;letter-spacing:.06em;text-transform:uppercase;display:inline-block;margin-bottom:6px;}
+.anom-badge.cross{background:#EDE9FE;color:#5B21B6;}
+.anom-badge.alert{background:#FEF2F0;color:#C0392B;}
+.anom-badge.opp{background:#F0FBF5;color:#1A7F5A;}
+.anom-badge.warn{background:#FFFBEB;color:#B45309;}
+.anom-plats{display:flex;gap:4px;margin-bottom:6px;}
+.anom-plat{font-family:'Geist Mono',monospace;font-size:9px;padding:1px 6px;border:1px solid;}
+.anom-text{font-size:12px;line-height:1.55;margin-bottom:5px;}
+.anom-action{font-size:11px;color:#6B6B6B;line-height:1.45;font-style:italic;}
+
+/* SKU TABLE */
+.sku-t{width:100%;border-collapse:collapse;}
+.sku-t th{font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:#6B6B6B;text-align:left;padding:7px 0;border-bottom:1px solid #D0D0D0;}
+.sku-t td{font-size:11px;padding:9px 0;border-bottom:1px solid #E8E8E8;vertical-align:middle;}
+.sku-t tr:last-child td{border-bottom:none;}
+.sku-nm{font-weight:500;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pill{display:inline-flex;align-items:center;padding:2px 7px;font-family:'Geist Mono',monospace;font-size:9px;font-weight:500;}
+.pill.g{background:#F0FBF5;color:#1A7F5A;}
+.pill.w{background:#FFFBEB;color:#B45309;}
+.pill.r{background:#FEF2F0;color:#C0392B;}
+.pill.p{background:#EDE9FE;color:#5B21B6;}
+.mv{font-family:'Geist Mono',monospace;font-size:10px;}
+.mv.ok{color:#1A7F5A;} .mv.warn{color:#B45309;} .mv.bad{color:#C0392B;}
+
+/* COMPETITOR */
+.comp-item{padding:12px 0;border-bottom:1px solid #E8E8E8;}
+.comp-item:first-child{padding-top:0;}
+.comp-item:last-child{border-bottom:none;padding-bottom:0;}
+.comp-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:3px;}
+.comp-brand{font-size:12px;font-weight:600;}
+.comp-sku{font-family:'Geist Mono',monospace;font-size:10px;color:#6B6B6B;margin-bottom:5px;}
+.comp-delta{font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;padding:2px 8px;white-space:nowrap;flex-shrink:0;}
+.comp-delta.dn{background:#FEF2F0;color:#C0392B;}
+.comp-delta.up{background:#F0FBF5;color:#1A7F5A;}
+.comp-impact{font-size:11px;color:#6B6B6B;line-height:1.45;}
+
+/* FOOTER */
+.niche-footer{margin-top:24px;padding:18px 0;border-top:1.5px solid #0A0A0A;display:flex;align-items:center;justify-content:space-between;opacity:0;animation:fu .4s ease forwards .3s;}
+.footer-left{display:flex;align-items:center;gap:14px;}
+.footer-agent{background:#0A0A0A;color:#fff;padding:5px 12px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.05em;}
+.footer-tag{font-family:'Geist Mono',monospace;font-size:10px;color:#6B6B6B;}
+.footer-tag strong{color:#0A0A0A;font-weight:600;}
+.footer-built{font-family:'Geist Mono',monospace;font-size:10px;color:#C4C4C4;letter-spacing:.06em;}
+.footer-built span{color:#0A0A0A;font-weight:600;}
+
+/* TOOLTIP */
+.tip{position:fixed;background:#0A0A0A;color:#fff;padding:6px 10px;font-size:11px;font-family:'Geist Mono',monospace;pointer-events:none;opacity:0;transition:opacity .1s;z-index:200;white-space:nowrap;}
+.tip.show{opacity:1;}
+
+/* EDITOR OVERLAY */
+.ed-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:900;}
+.ed-overlay.open{display:block;}
+
+/* EDITOR DRAWER */
+.ed-drawer{position:fixed;top:0;right:-520px;width:500px;height:100vh;background:#fff;border-left:1.5px solid #0A0A0A;z-index:901;transition:right .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden;}
+.ed-drawer.open{right:0;}
+.ed-hdr{display:flex;align-items:flex-start;justify-content:space-between;padding:20px 22px 16px;border-bottom:1px solid #E8E8E8;flex-shrink:0;}
+.ed-title{font-size:14px;font-weight:600;letter-spacing:-0.01em;}
+.ed-sub{font-family:'Geist Mono',monospace;font-size:10px;color:#6B6B6B;margin-top:3px;}
+.ed-close{background:none;border:1px solid #D0D0D0;width:28px;height:28px;cursor:pointer;font-size:12px;color:#6B6B6B;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.ed-close:hover{background:#0A0A0A;color:#fff;border-color:#0A0A0A;}
+
+/* EDITOR SELECTORS */
+.ed-sels{display:flex;gap:16px;padding:14px 22px;border-bottom:1px solid #E8E8E8;flex-shrink:0;flex-wrap:wrap;}
+.ed-sel-grp{display:flex;flex-direction:column;gap:6px;}
+.ed-sel-lbl{font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.1em;color:#6B6B6B;text-transform:uppercase;}
+.ed-seg{display:flex;border:1px solid #D0D0D0;}
+.ed-seg-btn{padding:5px 11px;font-size:11px;font-weight:500;color:#6B6B6B;cursor:pointer;transition:all .12s;border-right:1px solid #D0D0D0;white-space:nowrap;font-family:'Geist',sans-serif;}
+.ed-seg-btn:last-child{border-right:none;}
+.ed-seg-btn:hover{background:#F7F7F7;color:#0A0A0A;}
+.ed-seg-btn.active{background:#0A0A0A;color:#fff;}
+.ed-seg-btn.dis{opacity:.3;cursor:not-allowed;}
+.ed-seg-btn.dis:hover{background:#fff;color:#6B6B6B;}
+
+/* EDITOR TABS */
+.ed-tabs{display:flex;border-bottom:1px solid #E8E8E8;flex-shrink:0;overflow-x:auto;}
+.ed-tab{padding:9px 14px;font-size:11px;font-weight:500;color:#6B6B6B;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .12s;}
+.ed-tab:hover{color:#0A0A0A;}
+.ed-tab.active{color:#0A0A0A;border-bottom-color:#0A0A0A;}
+
+/* EDITOR BODY */
+.ed-body{flex:1;overflow-y:auto;padding:18px 22px;}
+.ed-grp{margin-bottom:20px;}
+.ed-grp-title{font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B6B;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #E8E8E8;}
+.ed-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.ed-row1{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px;}
+.ed-fld{display:flex;flex-direction:column;gap:4px;}
+.ed-lbl{font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.06em;color:#6B6B6B;text-transform:uppercase;}
+.ed-input{border:1px solid #D0D0D0;padding:7px 10px;font-size:12px;font-family:'Geist',sans-serif;color:#0A0A0A;background:#fff;outline:none;width:100%;transition:border-color .12s;}
+.ed-input:focus{border-color:#0A0A0A;}
+.ed-textarea{border:1px solid #D0D0D0;padding:8px 10px;font-size:12px;font-family:'Geist',sans-serif;color:#0A0A0A;background:#fff;resize:vertical;min-height:76px;line-height:1.55;outline:none;width:100%;transition:border-color .12s;}
+.ed-textarea:focus{border-color:#0A0A0A;}
+.ed-sel{border:1px solid #D0D0D0;padding:7px 10px;font-size:12px;font-family:'Geist',sans-serif;color:#0A0A0A;background:#fff;outline:none;width:100%;cursor:pointer;}
+.ed-hint{font-family:'Geist Mono',monospace;font-size:9px;color:#C4C4C4;margin-top:2px;}
+.ed-div{height:1px;background:#E8E8E8;margin:14px 0;}
+.ed-item-hdr{font-family:'Geist Mono',monospace;font-size:10px;color:#0A0A0A;font-weight:500;margin-bottom:8px;margin-top:12px;}
+.ed-item-hdr:first-child{margin-top:0;}
+.ed-chart-input{border:1px solid #D0D0D0;padding:5px 3px;font-size:11px;text-align:center;font-family:'Geist Mono',monospace;color:#0A0A0A;outline:none;width:100%;}
+.ed-chart-input:focus{border-color:#0A0A0A;}
+.ed-chart-lbl{font-family:'Geist Mono',monospace;font-size:8px;color:#C4C4C4;text-align:center;margin-bottom:2px;}
+
+/* EDITOR FOOTER */
+.ed-ftr{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-top:1px solid #E8E8E8;flex-shrink:0;}
+.ed-ftr-hint{font-family:'Geist Mono',monospace;font-size:10px;color:#C4C4C4;}
+.ed-apply{background:#0A0A0A;color:#fff;border:none;padding:8px 18px;font-size:12px;font-weight:500;cursor:pointer;font-family:'Geist',sans-serif;transition:opacity .15s;}
+.ed-apply:hover{opacity:.75;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:#0A0A0A;color:#fff;padding:10px 18px;font-size:12px;font-family:'Geist Mono',monospace;opacity:0;transition:all .25s;z-index:999;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@keyframes fu{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:900px){
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .main-grid,.bottom-grid{grid-template-columns:1fr;}
+  .platform-tabs{width:100%;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="topbar">
+  <div class="tl">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="logo-sq">N</div>
+      <div class="brand-name">The Niche</div>
+    </div>
+    <div class="dv"></div>
+    <div class="tb-lbl">Marketplace Performance Digest</div>
+  </div>
+  <div class="tr">
+    <div class="live-tag"><div class="live-dot"></div>LIVE</div>
+    <div class="date-tag" id="dtag"></div>
+    <button class="icon-btn" onclick="doRefresh(this)"><span id="spin-icon">↻</span> REFRESH</button>
+    <button class="edit-btn" onclick="openEditor()">✎ EDIT DATA</button>
+  </div>
+</div>
+
+<div class="dow-banner"><div style="font-size:13px">📅</div><div class="dow-text" id="dowText"></div></div>
+
+<div class="hero">
+  <div class="hero-eye">AI DIGEST · GENERATED AT 05:47 IST · DAILY BRIEFING</div>
+  <div class="hero-title">Good morning, Yash.<br><em id="heroSub">3 things need your attention today.</em></div>
+</div>
+
+<div class="brand-row">
+  <div class="brand-tab active" onclick="switchBrand('moxie',this)">
+    <div class="b-dot" style="background:#8B2252;border-color:#8B2252"></div>
+    Moxie Beauty <span class="brand-count">5 platforms</span>
+  </div>
+  <div class="brand-tab" onclick="switchBrand('gush',this)">
+    <div class="b-dot" style="background:#1A4A7A;border-color:#1A4A7A"></div>
+    Gush Beauty <span class="brand-count">4 platforms</span>
+  </div>
+</div>
+
+<div class="narrative">
+  <div class="narr-lbl">AI-GENERATED BRIEF</div>
+  <div class="narr-text" id="narrativeText"></div>
+</div>
+
+<div class="kpi-row" id="kpiRow"></div>
+<div class="platform-tabs" id="platformTabs"></div>
+
+<div class="main-grid">
+  <div class="card">
+    <div class="card-hd">
+      <div>
+        <div class="card-title" id="chartTitle">Revenue Trend</div>
+        <div class="card-sub" id="chartSub"></div>
+      </div>
+      <div class="legend">
+        <div class="leg"><div class="leg-line" style="background:#0A0A0A"></div>GMV</div>
+        <div class="leg"><div class="leg-line" style="background:#C4C4C4;border-top:1px dashed #C4C4C4"></div>Ad Spend</div>
+      </div>
+    </div>
+    <div class="plat-chips" id="platChips"></div>
+    <div class="chart-wrap">
+      <svg class="csVG" id="chartSVG" viewBox="0 0 640 155" preserveAspectRatio="none">
+        <line class="gl" x1="0" y1="38" x2="640" y2="38"/>
+        <line class="gl" x1="0" y1="76" x2="640" y2="76"/>
+        <line class="gl" x1="0" y1="114" x2="640" y2="114"/>
+        <text class="al" x="4" y="35" id="yl3"></text>
+        <text class="al" x="4" y="73" id="yl2"></text>
+        <text class="al" x="4" y="111" id="yl1"></text>
+        <path id="area1" class="ca" fill="#0A0A0A"/>
+        <path id="area2" class="ca" fill="#C4C4C4"/>
+        <path id="line1" class="cl" stroke="#0A0A0A"/>
+        <path id="line2" class="cl" stroke="#C4C4C4" stroke-dasharray="4,3"/>
+        <g id="pts1"></g><g id="pts2"></g><g id="xlbls"></g>
+      </svg>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div><div class="card-title">Platform Breakdown</div><div class="card-sub">GMV share · Today</div></div></div>
+    <div id="pbItems"></div>
+  </div>
+</div>
+
+<div class="bottom-grid">
+  <div class="card">
+    <div class="card-hd"><div><div class="card-title">Cross-Platform Anomalies</div><div class="card-sub">AI-detected · Requires action</div></div></div>
+    <div id="anomalyList"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div><div class="card-title">SKU Intelligence</div><div class="card-sub" id="skuSub"></div></div></div>
+    <table class="sku-t"><thead><tr><th>SKU</th><th id="skuH2">Metric</th><th>Status</th></tr></thead><tbody id="skuBody"></tbody></table>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div><div class="card-title">Competitor Signals</div><div class="card-sub" id="compSub"></div></div></div>
+    <div id="compList"></div>
+  </div>
+</div>
+
+<div class="niche-footer">
+  <div class="footer-left">
+    <div class="footer-agent">⚡ AI AGENT</div>
+    <div class="footer-tag">Runs at <strong>05:00 IST</strong> · Scrapes platform APIs · Detects anomalies via <strong>GPT-4o</strong> · Routes alerts to WhatsApp · <strong>Zero manual effort.</strong></div>
+  </div>
+  <div class="footer-built">BUILT BY <span>SRIKAR PANDRANGI</span></div>
+</div>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<!-- EDITOR -->
+<div class="ed-overlay" id="edOverlay" onclick="closeEditor()"></div>
+<div class="ed-drawer" id="edDrawer">
+  <div class="ed-hdr">
+    <div><div class="ed-title">Edit Data</div><div class="ed-sub">Changes apply live as you type</div></div>
+    <button class="ed-close" onclick="closeEditor()">✕</button>
+  </div>
+  <div class="ed-sels">
+    <div class="ed-sel-grp">
+      <div class="ed-sel-lbl">BRAND</div>
+      <div class="ed-seg" id="edBrandSeg">
+        <div class="ed-seg-btn active" onclick="edBrandClick('moxie',this)">Moxie</div>
+        <div class="ed-seg-btn" onclick="edBrandClick('gush',this)">Gush</div>
+      </div>
+    </div>
+    <div class="ed-sel-grp">
+      <div class="ed-sel-lbl">PLATFORM</div>
+      <div class="ed-seg" id="edPlatSeg"></div>
+    </div>
+  </div>
+  <div class="ed-tabs" id="edTabs">
+    <div class="ed-tab active" onclick="edTabClick('kpis',this)">KPIs</div>
+    <div class="ed-tab" onclick="edTabClick('chart',this)">Chart</div>
+    <div class="ed-tab" onclick="edTabClick('skus',this)">SKUs</div>
+    <div class="ed-tab" onclick="edTabClick('narrative',this)">Narrative</div>
+    <div class="ed-tab" onclick="edTabClick('anomalies',this)">Anomalies</div>
+    <div class="ed-tab" onclick="edTabClick('competitors',this)">Competitors</div>
+  </div>
+  <div class="ed-body" id="edBody"></div>
+  <div class="ed-ftr">
+    <div class="ed-ftr-hint">Edits apply live · Close to dismiss</div>
+    <button class="ed-apply" onclick="closeEditor()">Done</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+var BRANDS = {
+  moxie: {
+    platforms: ['amazon','flipkart','blinkit','zepto','instamart'],
+    narrative: {
+      sun: '<strong>Moxie Beauty — Sunday.</strong> Weekend momentum holding — <span class="fg">Blinkit GMV up 38% vs Friday, Vitamin C Face Wash impulse demand peaked 7–10pm.</span> <span class="fa">Watch Amazon: ACoS on "vitamin c serum" crept to 26.4% overnight — likely Minimalist repricing ₹30 lower.</span> <span class="fr">Urgent: SPF Moisturiser stock on Zepto is at 14 units. OOS in approximately 22 hours. Flag to ops now.</span>',
+      mon: '<strong>Moxie Beauty — Monday.</strong> Expect GMV 18–22% below Friday — Monday is structurally weak for beauty D2C. <span class="fg">Flipkart visibility improved to 84 after last night\'s listing update on Niacinamide Toner.</span> <span class="fa">Amazon ACoS still elevated at 23.1% — Minimalist reprice on Saturday is depressing CVR on overlapping keywords.</span> <span class="fr">SPF Moisturiser hit OOS on Zepto at 06:15 IST. Replenishment order needed today.</span>',
+      def: '<strong>Moxie Beauty — Daily Digest.</strong> <span class="fg">Portfolio GMV tracking +14.2% vs 7-day average — Blinkit leading with Vitamin C Face Wash at #2 in skincare.</span> <span class="fa">Amazon ACoS at 23.1%, above 18% target — bid drift on "face serum" broad match.</span> <span class="fr">SPF Moisturiser critically low on Zepto (14 units, ~22hrs). Flag to ops immediately.</span>'
+    },
+    kpis: {
+      amazon:   [{lbl:'GMV',val:'₹1.82L',d:'▲ 9.2% vs yesterday',dc:'up'},{lbl:'ACoS',val:'23.1%',d:'⚠ Target 18% — bid drift',dc:'warn'},{lbl:'Organic Rank',val:'#4',d:'▲ 3 positions on "face serum"',dc:'up'},{lbl:'Conv. Rate',val:'3.6%',d:'▼ 0.8pp — competitor repriced',dc:'dn'}],
+      flipkart: [{lbl:'GMV',val:'₹62K',d:'▲ 11.4% vs yesterday',dc:'up'},{lbl:'ROAS',val:'4.2×',d:'▲ Within target',dc:'up'},{lbl:'Visibility',val:'84/100',d:'▲ +6 after listing update',dc:'up'},{lbl:'Return Rate',val:'6.8%',d:'✓ Below 9% category avg',dc:'up'}],
+      blinkit:  [{lbl:'GMV',val:'₹38K',d:'▲ 38% — weekend peak',dc:'up'},{lbl:'Dark Store Fill',val:'96.4%',d:'✓ Well-stocked',dc:'up'},{lbl:'OOS SKUs',val:'0',d:'✓ All SKUs live',dc:'up'},{lbl:'Slot Availability',val:'91%',d:'▲ Peak hour coverage good',dc:'up'}],
+      zepto:    [{lbl:'GMV',val:'₹21K',d:'▼ OOS hit at 06:15 IST',dc:'dn'},{lbl:'Dark Store Fill',val:'61.2%',d:'▼ Critical — SPF OOS',dc:'dn'},{lbl:'OOS SKUs',val:'1',d:'🔴 SPF Moisturiser — 0 units',dc:'dn'},{lbl:'Slot Availability',val:'78%',d:'▼ OOS pulling slot priority',dc:'warn'}],
+      instamart:[{lbl:'GMV',val:'₹18K',d:'▲ 6.1% steady',dc:'up'},{lbl:'Listing Status',val:'4/5',d:'⚠ 1 SKU pending approval',dc:'warn'},{lbl:'Avg Order Value',val:'₹412',d:'▲ Higher than Blinkit/Zepto',dc:'up'},{lbl:'Dark Store Fill',val:'89.0%',d:'— Stable',dc:'neu'}]
+    },
+    platformData: [
+      {name:'Amazon',key:'amazon',color:'#E07B00',gmv:'₹1.82L',pct:75,sub:'75% of portfolio GMV today'},
+      {name:'Flipkart',key:'flipkart',color:'#1A5CC8',gmv:'₹62K',pct:26,sub:'Visibility 84/100 after update'},
+      {name:'Blinkit',key:'blinkit',color:'#8A7200',gmv:'₹38K',pct:16,sub:'Weekend peak — fill rate 96.4%'},
+      {name:'Zepto',key:'zepto',color:'#5B1FA8',gmv:'₹21K',pct:9,sub:'⚠ OOS — SPF Moisturiser'},
+      {name:'Instamart',key:'instamart',color:'#B84D0A',gmv:'₹18K',pct:7,sub:'1 listing pending approval'}
+    ],
+    charts: {
+      amazon:   {v1:[90,85,105,110,98,115,122,108,132,145,128,152,164,182],v2:[19,18,22,23,20,24,25,22,27,30,26,31,33,37],max:200000},
+      flipkart: {v1:[28,26,31,33,29,35,37,34,40,43,39,46,56,62],v2:[6,6,7,8,7,8,9,8,9,10,9,11,13,14],max:70000},
+      blinkit:  {v1:[18,16,20,22,19,24,26,23,29,32,27,35,28,38],v2:[2,1,2,2,2,3,3,2,3,3,3,3,3,4],max:45000},
+      zepto:    {v1:[10,9,12,13,11,14,15,13,17,18,16,19,22,21],v2:[1,1,1,1,1,2,2,1,2,2,1,2,2,2],max:25000},
+      instamart:{v1:[8,7,9,10,9,11,12,10,13,14,12,15,17,18],v2:[1,1,1,1,1,1,1,1,1,1,1,2,2,2],max:22000}
+    },
+    skus: {
+      amazon:   [{nm:'Vit-C Face Wash 100ml',m:'14.2%',mc:'ok',s:'g',sl:'ON TARGET'},{nm:'Face Serum 30ml',m:'26.4%',mc:'bad',s:'r',sl:'HIGH ACoS'},{nm:'SPF Moist. 50ml',m:'18.9%',mc:'warn',s:'w',sl:'MONITOR'},{nm:'Niacinamide Toner',m:'11.8%',mc:'ok',s:'g',sl:'EFFICIENT'}],
+      flipkart: [{nm:'Vit-C Face Wash 100ml',m:'5.1×',mc:'ok',s:'g',sl:'STRONG'},{nm:'Niacinamide Toner',m:'4.2×',mc:'ok',s:'g',sl:'ON TARGET'},{nm:'SPF Moist. 50ml',m:'3.1×',mc:'warn',s:'w',sl:'WEAK ROAS'},{nm:'Face Serum 30ml',m:'72/100',mc:'warn',s:'w',sl:'LOW VIS.'}],
+      blinkit:  [{nm:'Vit-C Face Wash 100ml',m:'98%',mc:'ok',s:'g',sl:'IN STOCK'},{nm:'Face Serum 30ml',m:'94%',mc:'ok',s:'g',sl:'IN STOCK'},{nm:'Night Cream 50g',m:'89%',mc:'ok',s:'g',sl:'IN STOCK'},{nm:'SPF Moist. 50ml',m:'96%',mc:'ok',s:'g',sl:'IN STOCK'}],
+      zepto:    [{nm:'SPF Moist. 50ml',m:'0%',mc:'bad',s:'r',sl:'OUT OF STOCK'},{nm:'Vit-C Face Wash',m:'82%',mc:'warn',s:'w',sl:'LOW STOCK'},{nm:'Face Serum 30ml',m:'91%',mc:'ok',s:'g',sl:'IN STOCK'},{nm:'Night Cream 50g',m:'95%',mc:'ok',s:'g',sl:'IN STOCK'}],
+      instamart:[{nm:'Vit-C Face Wash 100ml',m:'Live',mc:'ok',s:'g',sl:'LIVE'},{nm:'Face Serum 30ml',m:'Live',mc:'ok',s:'g',sl:'LIVE'},{nm:'SPF Moist. 50ml',m:'Pending',mc:'warn',s:'w',sl:'PENDING'},{nm:'Night Cream 50g',m:'Live',mc:'ok',s:'g',sl:'LIVE'}]
+    },
+    anomalies: [
+      {type:'cross',label:'CROSS-PLATFORM',platforms:['ZEPTO','AMAZON'],pc:['#5B1FA8','#E07B00'],text:'SPF Moisturiser is OOS on Zepto but still live on Amazon with active PPC spend. Customers searching Zepto are landing on competitors. Ad budget is being wasted.',action:'→ Pause Zepto ads for this SKU. Reallocate ₹2,200/day to Amazon Sponsored Products until restock.'},
+      {type:'alert',label:'CRITICAL',platforms:['AMAZON'],pc:['#E07B00'],text:'Face Serum 30ml: ACoS jumped from 17.2% to 26.4% overnight. Traced to Minimalist repricing their "10% Niacinamide" SKU ₹30 lower — pushing our CTR down 18% on shared keywords.',action:'→ Shift "vitamin c serum" from broad to phrase match. Reduce bid by ₹4. Consider ₹30 off promo for 72 hours.'},
+      {type:'opp',label:'OPPORTUNITY',platforms:['BLINKIT','INSTAMART'],pc:['#8A7200','#B84D0A'],text:'Vitamin C Face Wash ranked #2 on Blinkit organically with zero ad spend. Same SKU on Instamart has 89% fill rate and no campaigns running.',action:'→ Activate Blinkit ads now. Start Instamart campaign at ₹500/day test budget.'}
+    ],
+    competitors: [
+      {brand:'Minimalist',sku:'"10% Niacinamide Serum 30ml"',delta:'▼ ₹30',dc:'dn',impact:'Directly overlaps Moxie keywords on Amazon. CVR on "niacinamide face serum" dropped 18% post-reprice.'},
+      {brand:'Plum Goodness',sku:'"Vitamin C Face Wash 100ml"',delta:'▼ ₹25',dc:'dn',impact:'Repriced on Blinkit — monitor if organic rank shifts over next 48h.'},
+      {brand:'Dot & Key',sku:'"SPF 50 PA++++ Sunscreen"',delta:'▲ ₹40',dc:'up',impact:'Competitor price increase — opportunity to hold price and gain CVR on Flipkart SPF category.'}
+    ]
+  },
+  gush: {
+    platforms: ['amazon','blinkit','zepto','instamart'],
+    narrative: {
+      sun: '<strong>Gush Beauty — Sunday.</strong> <span class="fg">Strong weekend: Blinkit GMV hit ₹29K, up 41% vs last Sunday — Lip Gloss Oil impulse demand peaked 7–10pm.</span> <span class="fa">Amazon CVR on "lip care" flat at 2.8% — main listing image may be underperforming vs Sugar Cosmetics\' new creatives.</span> <span class="fr">Zepto slot availability dropped to 68% — Cheek Tint fill in South Mumbai node is 34%, risking OOS by Monday evening.</span>',
+      mon: '<strong>Gush Beauty — Monday.</strong> Coming off Gush\'s best Sunday ever on Blinkit at ₹29K GMV. <span class="fg">Expect natural 20–25% pullback today — weekday normalisation.</span> <span class="fa">Amazon opportunity: Lip Gloss Oil ranking #6 on "lip oil" — a focused PPC push this week could break top 3.</span> <span class="fr">Cheek Tint in Zepto South Mumbai node needs emergency restock — 12 units, 1.8-day cover only.</span>',
+      def: '<strong>Gush Beauty — Daily Digest.</strong> <span class="fg">Portfolio tracking +18.3% vs 7-day average — Blinkit and Zepto outperforming.</span> <span class="fa">Amazon CVR flat at 2.8% on lip care — listing creative refresh recommended.</span> <span class="fr">Cheek Tint stock in Zepto South Mumbai node at 12 units — replenishment needed within 24 hours.</span>'
+    },
+    kpis: {
+      amazon:   [{lbl:'GMV',val:'₹94K',d:'▲ 14.6% vs yesterday',dc:'up'},{lbl:'ACoS',val:'16.2%',d:'✓ Within 17% target',dc:'up'},{lbl:'Organic Rank',val:'#6',d:'— "lip oil" — push opportunity',dc:'neu'},{lbl:'Conv. Rate',val:'2.8%',d:'— Flat — creative refresh needed',dc:'neu'}],
+      blinkit:  [{lbl:'GMV',val:'₹29K',d:'▲ 41% vs last Sunday',dc:'up'},{lbl:'Dark Store Fill',val:'94.1%',d:'✓ Strong across nodes',dc:'up'},{lbl:'OOS SKUs',val:'0',d:'✓ All SKUs live',dc:'up'},{lbl:'Peak Slot CVR',val:'7.2%',d:'▲ 7–10pm slot outperforming',dc:'up'}],
+      zepto:    [{lbl:'GMV',val:'₹18K',d:'▲ 9.3% vs yesterday',dc:'up'},{lbl:'Dark Store Fill',val:'68.4%',d:'▼ South Mumbai node low',dc:'dn'},{lbl:'OOS Risk SKUs',val:'1',d:'⚠ Cheek Tint — 1.8 day cover',dc:'warn'},{lbl:'Slot Availability',val:'68%',d:'▼ Low — OOS risk',dc:'dn'}],
+      instamart:[{lbl:'GMV',val:'₹12K',d:'▲ 7.8% steady',dc:'up'},{lbl:'Listing Status',val:'5/5',d:'✓ All SKUs live',dc:'up'},{lbl:'Avg Order Value',val:'₹389',d:'— Stable',dc:'neu'},{lbl:'Dark Store Fill',val:'91.2%',d:'✓ Healthy across nodes',dc:'up'}]
+    },
+    platformData: [
+      {name:'Amazon',key:'amazon',color:'#E07B00',gmv:'₹94K',pct:62,sub:'#6 organic on "lip oil" — push window'},
+      {name:'Blinkit',key:'blinkit',color:'#8A7200',gmv:'₹29K',pct:19,sub:'Best Sunday ever — 7–10pm slot peak'},
+      {name:'Zepto',key:'zepto',color:'#5B1FA8',gmv:'₹18K',pct:12,sub:'⚠ South Mumbai — Cheek Tint low'},
+      {name:'Instamart',key:'instamart',color:'#B84D0A',gmv:'₹12K',pct:8,sub:'All 5 SKUs live and approved'}
+    ],
+    charts: {
+      amazon:   {v1:[42,39,48,51,45,54,58,53,62,68,61,74,82,94],v2:[7,6,8,8,7,9,10,9,10,11,10,12,14,16],max:105000},
+      blinkit:  {v1:[12,10,14,16,13,18,20,17,22,24,20,22,20,29],v2:[1,1,1,1,1,2,2,2,2,2,2,2,2,3],max:34000},
+      zepto:    {v1:[8,7,9,10,9,11,12,10,13,15,13,15,16,18],v2:[1,1,1,1,1,1,1,1,1,1,1,1,1,1],max:22000},
+      instamart:{v1:[5,5,6,6,6,7,7,7,8,8,8,9,11,12],v2:[1,1,1,1,1,1,1,1,1,1,1,1,1,1],max:15000}
+    },
+    skus: {
+      amazon:   [{nm:'Lip Gloss Oil 8ml',m:'14.8%',mc:'ok',s:'g',sl:'ON TARGET'},{nm:'Cheek Tint 10ml',m:'16.1%',mc:'ok',s:'g',sl:'ON TARGET'},{nm:'Highlighter Stick',m:'22.3%',mc:'warn',s:'w',sl:'MONITOR'},{nm:'Lip Liner Set',m:'12.4%',mc:'ok',s:'g',sl:'EFFICIENT'}],
+      blinkit:  [{nm:'Lip Gloss Oil 8ml',m:'98%',mc:'ok',s:'g',sl:'TOP SELLER'},{nm:'Cheek Tint 10ml',m:'91%',mc:'ok',s:'g',sl:'IN STOCK'},{nm:'Highlighter Stick',m:'88%',mc:'warn',s:'w',sl:'WATCH'},{nm:'Lip Liner Set',m:'95%',mc:'ok',s:'g',sl:'IN STOCK'}],
+      zepto:    [{nm:'Cheek Tint 10ml',m:'34%',mc:'bad',s:'r',sl:'CRITICAL'},{nm:'Lip Gloss Oil 8ml',m:'79%',mc:'warn',s:'w',sl:'LOW STOCK'},{nm:'Highlighter Stick',m:'88%',mc:'ok',s:'g',sl:'OK'},{nm:'Lip Liner Set',m:'92%',mc:'ok',s:'g',sl:'IN STOCK'}],
+      instamart:[{nm:'Lip Gloss Oil 8ml',m:'Live',mc:'ok',s:'g',sl:'LIVE'},{nm:'Cheek Tint 10ml',m:'Live',mc:'ok',s:'g',sl:'LIVE'},{nm:'Highlighter Stick',m:'Live',mc:'ok',s:'g',sl:'LIVE'},{nm:'Lip Liner Set',m:'Live',mc:'ok',s:'g',sl:'LIVE'}]
+    },
+    anomalies: [
+      {type:'cross',label:'CROSS-PLATFORM',platforms:['ZEPTO','BLINKIT'],pc:['#5B1FA8','#8A7200'],text:'Cheek Tint fill rate in Zepto South Mumbai node is 34% (12 units, ~1.8 day cover). Same SKU fully stocked on Blinkit at 91%. If Zepto goes OOS, Blinkit absorbs demand at lower margin.',action:'→ Emergency restock to Zepto South Mumbai. Raise Cheek Tint price on Zepto by ₹20 to slow sell-through while restock is in transit.'},
+      {type:'opp',label:'OPPORTUNITY',platforms:['AMAZON'],pc:['#E07B00'],text:'Lip Gloss Oil ranked #6 organically on "lip oil" with ₹320/day ad spend. Brands in #1–3 are spending 3–4× more. A focused 5-day push could break top 3.',action:'→ Increase "lip oil" exact match bid from ₹22 to ₹34 for 5 days. If rank hits #3, scale back to ₹28 to sustain.'},
+      {type:'warn',label:'WATCH',platforms:['BLINKIT','ZEPTO'],pc:['#8A7200','#5B1FA8'],text:"Sugar Cosmetics launched a new 'Mini Lip Set' at ₹299 on Blinkit and Zepto — directly competing with Gush's Cheek Tint + Lip Gloss bundle at ₹449.",action:'→ Monitor Blinkit category rank for "lip combo" over 3 days. Consider a limited-time ₹379 promotional price on the bundle.'}
+    ],
+    competitors: [
+      {brand:'Sugar Cosmetics',sku:'"Mini Lip Set (Tint + Gloss)"',delta:'NEW ₹299',dc:'dn',impact:'Direct bundle competitor on Blinkit and Zepto. Overlaps Gush Cheek Tint + Lip Gloss positioning.'},
+      {brand:'Colorbar',sku:'"Lip Gloss Oil 6ml"',delta:'▼ ₹35',dc:'dn',impact:'Repriced on Amazon — now ₹15 below Gush. Monitor CVR on "lip oil" keyword over 48h.'},
+      {brand:'Faces Canada',sku:'"Cheek & Lip Tint"',delta:'▲ ₹50',dc:'up',impact:'Price increase gives Gush Cheek Tint stronger value perception on Amazon.'}
+    ]
+  }
+};
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+var AB = 'moxie', AP = 'amazon', EB = 'moxie', EP = 'amazon', ET = 'kpis';
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+function init() {
+  var now = new Date();
+  document.getElementById('dtag').textContent = now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  var dow = now.getDay();
+  var dowMap = {
+    0:'<strong>Sunday:</strong> Q-commerce peak — Blinkit and Zepto run 35–45% above weekday baseline. Monitor slot availability and fill rates closely.',
+    1:'<strong>Monday:</strong> Structurally weak GMV day for beauty D2C — expect 18–22% below Friday. Use today for listing audits and ad structure review.',
+    2:'<strong>Tuesday:</strong> Mid-week baseline. Amazon PPC typically sees lower CPCs today — good window to test new keyword bids.',
+    3:'<strong>Wednesday:</strong> Platform deal slots open for Blinkit weekend promotions. Submit deal requests by EOD for Friday activation.',
+    4:'<strong>Thursday:</strong> Pre-weekend ramp begins on Q-commerce. Check Blinkit and Zepto fill rates and replenish low-stock SKUs before Friday.',
+    5:'<strong>Friday:</strong> GMV ramp day — Q-commerce demand climbs from 5pm. Ensure ad budgets are uncapped. Top up dark stores.',
+    6:'<strong>Saturday:</strong> High GMV day — beauty D2C peaks Saturday evening. Monitor ACoS and watch competitor promotional activity.'
+  };
+  document.getElementById('dowText').innerHTML = dowMap[dow] || dowMap[1];
+  renderAll();
+}
+
+function getNarrKey() {
+  var d = new Date().getDay();
+  return d===0?'sun':d===1?'mon':'def';
+}
+
+function renderAll() {
+  var B = BRANDS[AB];
+  document.getElementById('narrativeText').innerHTML = B.narrative[getNarrKey()];
+  renderPlatTabs(B);
+  renderKPIs(B);
+  renderPlatChips(B);
+  renderChart(B);
+  renderPB(B);
+  renderAnomalies(B);
+  renderSKUs(B);
+  renderCompetitors(B);
+  setTimeout(function(){ document.querySelectorAll('.pb-bar').forEach(function(el){ el.style.width=el.dataset.w+'%'; }); }, 300);
+}
+
+// ═══════════════════════════════════════════════
+// RENDERS
+// ═══════════════════════════════════════════════
+var PLAT_CFG = [
+  {key:'amazon',label:'Amazon',color:'#E07B00'},
+  {key:'flipkart',label:'Flipkart',color:'#1A5CC8'},
+  {key:'blinkit',label:'Blinkit',color:'#8A7200'},
+  {key:'zepto',label:'Zepto',color:'#5B1FA8'},
+  {key:'instamart',label:'Instamart',color:'#B84D0A'}
+];
+
+function renderPlatTabs(B) {
+  document.getElementById('platformTabs').innerHTML = PLAT_CFG.map(function(p) {
+    var avail = B.platforms.indexOf(p.key) >= 0;
+    var active = p.key === AP && avail;
+    return '<div class="ptab'+(active?' active':'')+(avail?'':' ptab-na')+'" onclick="'+
+      (avail ? 'switchPlatform(\''+p.key+'\')' : 'showTip2(event,\'Not on this platform\')')+'">' +
+      '<div class="ptab-dot" style="background:'+p.color+'"></div>'+p.label+'</div>';
+  }).join('');
+}
+
+function renderKPIs(B) {
+  var ks = B.kpis[AP] || [];
+  var cols = ['#0A0A0A','#B45309','#C4C4C4','#5B21B6'];
+  document.getElementById('kpiRow').innerHTML = ks.map(function(k,i) {
+    return '<div class="kpi" style="--kc:'+cols[i]+'">' +
+      '<div class="kpi-lbl">'+k.lbl+'</div>' +
+      '<div class="kpi-val">'+k.val+'</div>' +
+      '<div class="kpi-delta '+k.dc+'">'+k.d+'</div></div>';
+  }).join('');
+}
+
+var PLAT_INFO = {
+  amazon:   [{lbl:'Platform',val:'Amazon Seller Central'},{lbl:'Model',val:'FBA + FBM'},{lbl:'Key Metric',val:'ACoS + Organic Rank'}],
+  flipkart: [{lbl:'Platform',val:'Flipkart Seller Hub'},{lbl:'Model',val:'Flipkart Assured'},{lbl:'Key Metric',val:'ROAS + Visibility Score'}],
+  blinkit:  [{lbl:'Platform',val:'Blinkit Dark Store'},{lbl:'Model',val:'Dark Store Inventory'},{lbl:'Key Metric',val:'Fill Rate + Slot Avail.'}],
+  zepto:    [{lbl:'Platform',val:'Zepto Hyperpure'},{lbl:'Model',val:'Dark Store Inventory'},{lbl:'Key Metric',val:'Fill Rate + OOS Rate'}],
+  instamart:[{lbl:'Platform',val:'Swiggy Instamart'},{lbl:'Model',val:'Dark Store'},{lbl:'Key Metric',val:'Listing Status + Fill Rate'}]
+};
+
+function renderPlatChips(B) {
+  var chips = PLAT_INFO[AP] || [];
+  document.getElementById('platChips').innerHTML = chips.map(function(c) {
+    return '<div class="pchip"><div class="pchip-lbl">'+c.lbl+'</div><div class="pchip-val">'+c.val+'</div></div>';
+  }).join('');
+}
+
+function renderChart(B) {
+  var cd = B.charts[AP];
+  if (!cd) return;
+  var W=640,H=155,pL=38,pR=8,pT=8,pB=22;
+  var cW=W-pL-pR, cH=H-pT-pB, n=cd.v1.length;
+  var maxG=cd.max, maxS=Math.max.apply(null,cd.v2)*1.5;
+  var xlbs=['14d','13d','12d','11d','10d','9d','8d','7d','6d','5d','4d','3d','2d','1d'];
+  function px(i){return pL+(i/(n-1))*cW;}
+  function pyG(v){return pT+cH-(v/maxG)*cH;}
+  function pyS(v){return pT+cH-(v/maxS)*cH;}
+  function fmt(v){return v>=100000?'₹'+(v/100000).toFixed(1)+'L':'₹'+(v/1000).toFixed(0)+'K';}
+  function pd(pts){return pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');}
+  function pa(pts,y0){return pd(pts)+' L'+pts[n-1][0].toFixed(1)+','+y0+' L'+pts[0][0].toFixed(1)+','+y0+' Z';}
+  var ptsG=cd.v1.map(function(v,i){return [px(i),pyG(v)];});
+  var ptsS=cd.v2.map(function(v,i){return [px(i),pyS(v)];});
+  var y0=pT+cH;
+  document.getElementById('line1').setAttribute('d',pd(ptsG));
+  document.getElementById('line2').setAttribute('d',pd(ptsS));
+  document.getElementById('area1').setAttribute('d',pa(ptsG,y0));
+  document.getElementById('area2').setAttribute('d',pa(ptsS,y0));
+  document.getElementById('yl3').textContent=fmt(maxG*0.92);
+  document.getElementById('yl2').textContent=fmt(maxG*0.58);
+  document.getElementById('yl1').textContent=fmt(maxG*0.24);
+  var pnames={amazon:'Amazon',flipkart:'Flipkart',blinkit:'Blinkit',zepto:'Zepto',instamart:'Instamart'};
+  var bnames={moxie:'Moxie Beauty',gush:'Gush Beauty'};
+  document.getElementById('chartTitle').textContent=pnames[AP]+' — Revenue Trend';
+  document.getElementById('chartSub').textContent=bnames[AB]+' · Last 14 days';
+  function mkP(id,pts,fill,vals,unit) {
+    var g=document.getElementById(id); g.innerHTML='';
+    pts.forEach(function(p,i) {
+      var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]);
+      c.setAttribute('r',i===n-1?4.5:2.5);
+      c.setAttribute('fill',i===n-1?fill:'#fff');
+      c.setAttribute('stroke',fill); c.setAttribute('stroke-width','1.5');
+      c.classList.add('cp');
+      (function(idx){
+        c.addEventListener('mouseenter',function(e){showTip(e,unit+': '+fmt(vals[idx]));});
+        c.addEventListener('mouseleave',hideTip);
+      })(i);
+      g.appendChild(c);
+    });
+  }
+  mkP('pts1',ptsG,'#0A0A0A',cd.v1,'GMV');
+  mkP('pts2',ptsS,'#C4C4C4',cd.v2,'Spend');
+  var xl=document.getElementById('xlbls'); xl.innerHTML='';
+  [0,3,6,9,12,13].forEach(function(i) {
+    var t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',px(i)); t.setAttribute('y',H-4);
+    t.setAttribute('text-anchor','middle'); t.setAttribute('class','al');
+    t.textContent=xlbs[i]; xl.appendChild(t);
+  });
+}
+
+function renderPB(B) {
+  document.getElementById('pbItems').innerHTML = B.platformData.map(function(p) {
+    return '<div class="pb-item">' +
+      '<div class="pb-row">' +
+        '<div class="pb-name"><div class="pb-icon" style="background:'+p.color+'">'+p.name[0]+'</div>'+p.name+'</div>' +
+        '<div class="pb-val">'+p.gmv+'</div>' +
+      '</div>' +
+      '<div class="pb-bg"><div class="pb-bar" data-w="'+p.pct+'" style="background:'+p.color+'"></div></div>' +
+      '<div class="pb-sub">'+p.sub+'</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderAnomalies(B) {
+  document.getElementById('anomalyList').innerHTML = B.anomalies.map(function(a) {
+    var plats = a.platforms.map(function(p,i){
+      return '<span class="anom-plat" style="color:'+a.pc[i]+';border-color:'+a.pc[i]+'">'+p+'</span>';
+    }).join('');
+    return '<div class="anom-item">' +
+      '<span class="anom-badge '+a.type+'">'+a.label+'</span>' +
+      '<div class="anom-plats">'+plats+'</div>' +
+      '<div class="anom-text">'+a.text+'</div>' +
+      '<div class="anom-action">'+a.action+'</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderSKUs(B) {
+  var skus = B.skus[AP] || [];
+  var isQ = ['blinkit','zepto','instamart'].indexOf(AP) >= 0;
+  var h = isQ ? 'Fill Rate' : (AP==='flipkart' ? 'ROAS / Vis.' : 'ACoS');
+  document.getElementById('skuH2').textContent = h;
+  document.getElementById('skuSub').textContent = AP.charAt(0).toUpperCase()+AP.slice(1)+' · Platform-specific metrics';
+  document.getElementById('skuBody').innerHTML = skus.map(function(s) {
+    return '<tr>' +
+      '<td><div class="sku-nm">'+s.nm+'</div></td>' +
+      '<td><span class="mv '+s.mc+'">'+s.m+'</span></td>' +
+      '<td><span class="pill '+s.s+'">'+s.sl+'</span></td>' +
+    '</tr>';
+  }).join('');
+}
+
+function renderCompetitors(B) {
+  var bnames={moxie:'Moxie Beauty',gush:'Gush Beauty'};
+  document.getElementById('compSub').textContent = bnames[AB]+' category · Last 24h';
+  document.getElementById('compList').innerHTML = B.competitors.map(function(c) {
+    return '<div class="comp-item">' +
+      '<div class="comp-row">' +
+        '<div><div class="comp-brand">'+c.brand+'</div><div class="comp-sku">'+c.sku+'</div></div>' +
+        '<div class="comp-delta '+c.dc+'">'+c.delta+'</div>' +
+      '</div>' +
+      '<div class="comp-impact">'+c.impact+'</div>' +
+    '</div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════════
+function switchBrand(brand, el) {
+  AB = brand;
+  if (BRANDS[AB].platforms.indexOf(AP) < 0) AP = BRANDS[AB].platforms[0];
+  document.querySelectorAll('.brand-tab').forEach(function(t){t.classList.remove('active');});
+  el.classList.add('active');
+  renderAll();
+  setTimeout(function(){document.querySelectorAll('.pb-bar').forEach(function(el){el.style.width=el.dataset.w+'%';});},350);
+}
+
+function switchPlatform(platform) {
+  AP = platform;
+  renderPlatTabs(BRANDS[AB]);
+  renderKPIs(BRANDS[AB]);
+  renderPlatChips(BRANDS[AB]);
+  renderChart(BRANDS[AB]);
+  renderSKUs(BRANDS[AB]);
+}
+
+function doRefresh(btn) {
+  var ic = document.getElementById('spin-icon');
+  ic.classList.add('spin');
+  setTimeout(function(){
+    ic.classList.remove('spin');
+    var cd = BRANDS[AB].charts[AP];
+    cd.v1[13] = Math.round(cd.v1[13]*(0.975+Math.random()*.05));
+    renderChart(BRANDS[AB]);
+  }, 750);
+}
+
+function showTip(e,text){var t=document.getElementById('tip');t.textContent=text;t.classList.add('show');}
+function showTip2(e,text){showTip(e,text);setTimeout(hideTip,1400);}
+function hideTip(){document.getElementById('tip').classList.remove('show');}
+document.addEventListener('mousemove',function(e){var t=document.getElementById('tip');if(t.classList.contains('show')){t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY-8)+'px';}});
+
+// ═══════════════════════════════════════════════
+// EDITOR
+// ═══════════════════════════════════════════════
+function openEditor() {
+  EB = AB; EP = AP; ET = 'kpis';
+  document.getElementById('edOverlay').classList.add('open');
+  document.getElementById('edDrawer').classList.add('open');
+  syncEdSels();
+  renderEdBody();
+}
+
+function closeEditor() {
+  document.getElementById('edOverlay').classList.remove('open');
+  document.getElementById('edDrawer').classList.remove('open');
+}
+
+function syncEdSels() {
+  document.querySelectorAll('#edBrandSeg .ed-seg-btn').forEach(function(b){
+    b.classList.toggle('active', b.textContent.trim().toLowerCase() === (EB==='moxie'?'moxie':'gush'));
+  });
+  document.getElementById('edPlatSeg').innerHTML = PLAT_CFG.map(function(p) {
+    var avail = BRANDS[EB].platforms.indexOf(p.key) >= 0;
+    var active = p.key === EP;
+    return '<div class="ed-seg-btn'+(active?' active':'')+(avail?'':' dis')+'" ' +
+      (avail ? 'onclick="edPlatClick(\''+p.key+'\',this)"' : '') + '>'+p.label+'</div>';
+  }).join('');
+}
+
+function edBrandClick(brand, el) {
+  EB = brand;
+  if (BRANDS[EB].platforms.indexOf(EP) < 0) EP = BRANDS[EB].platforms[0];
+  document.querySelectorAll('#edBrandSeg .ed-seg-btn').forEach(function(b){b.classList.remove('active');});
+  el.classList.add('active');
+  syncEdSels();
+  renderEdBody();
+}
+
+function edPlatClick(platform, el) {
+  EP = platform;
+  document.querySelectorAll('#edPlatSeg .ed-seg-btn').forEach(function(b){b.classList.remove('active');});
+  el.classList.add('active');
+  renderEdBody();
+}
+
+function edTabClick(tab, el) {
+  ET = tab;
+  document.querySelectorAll('.ed-tab').forEach(function(t){t.classList.remove('active');});
+  el.classList.add('active');
+  renderEdBody();
+}
+
+function renderEdBody() {
+  var B = BRANDS[EB];
+  var pn = EP.charAt(0).toUpperCase()+EP.slice(1);
+  var bn = EB==='moxie'?'Moxie Beauty':'Gush Beauty';
+  var html = '';
+
+  if (ET === 'kpis') {
+    var ks = B.kpis[EP] || [];
+    html = '<div class="ed-grp"><div class="ed-grp-title">KPI Cards — '+pn+'</div>';
+    ks.forEach(function(k,i) {
+      html += '<div class="ed-item-hdr'+(i===0?' ':'')+'">KPI '+(i+1)+'</div>';
+      html += '<div class="ed-row2">';
+      html += '<div class="ed-fld"><div class="ed-lbl">Label</div><input class="ed-input" value="'+k.lbl+'" oninput="luKPI('+i+',\'lbl\',this.value)"></div>';
+      html += '<div class="ed-fld"><div class="ed-lbl">Value</div><input class="ed-input" value="'+k.val+'" oninput="luKPI('+i+',\'val\',this.value)"></div>';
+      html += '</div><div class="ed-row2">';
+      html += '<div class="ed-fld"><div class="ed-lbl">Delta Text</div><input class="ed-input" value="'+k.d.replace(/"/g,'&quot;')+'" oninput="luKPI('+i+',\'d\',this.value)"></div>';
+      html += '<div class="ed-fld"><div class="ed-lbl">Colour</div>';
+      html += '<select class="ed-sel" onchange="luKPI('+i+',\'dc\',this.value)">';
+      ['up','dn','warn','neu'].forEach(function(o){html+='<option value="'+o+'"'+(k.dc===o?' selected':'')+'>'+o+'</option>';});
+      html += '</select><div class="ed-hint">up=green · dn=red · warn=amber · neu=grey</div></div></div>';
+      if (i < ks.length-1) html += '<div class="ed-div"></div>';
+    });
+    html += '</div>';
+
+  } else if (ET === 'chart') {
+    var cd = B.charts[EP];
+    if (!cd) { html = '<div style="color:#6B6B6B;font-size:12px;padding:20px 0">No chart data for this platform.</div>'; }
+    else {
+      var days = ['14d','13d','12d','11d','10d','9d','8d','7d','6d','5d','4d','3d','2d','1d'];
+      html = '<div class="ed-grp"><div class="ed-grp-title">GMV Trend (₹ thousands) — '+pn+'</div>';
+      html += '<div class="ed-hint" style="margin-bottom:10px">Enter values oldest→newest. 90 = ₹90,000</div>';
+      html += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px">';
+      days.slice(0,7).forEach(function(d){html+='<div class="ed-chart-lbl">'+d+'</div>';});
+      html += '</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:10px">';
+      cd.v1.slice(0,7).forEach(function(v,i){html+='<input class="ed-chart-input" type="number" value="'+v+'" oninput="luChart(\'v1\','+i+',this.value)">';});
+      html += '</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px">';
+      days.slice(7).forEach(function(d){html+='<div class="ed-chart-lbl">'+d+'</div>';});
+      html += '</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:16px">';
+      cd.v1.slice(7).forEach(function(v,i){html+='<input class="ed-chart-input" type="number" value="'+v+'" oninput="luChart(\'v1\','+(i+7)+',this.value)">';});
+      html += '</div></div><div class="ed-div"></div>';
+      html += '<div class="ed-grp"><div class="ed-grp-title">Ad Spend Trend (₹ thousands) — '+pn+'</div>';
+      html += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px">';
+      days.slice(0,7).forEach(function(d){html+='<div class="ed-chart-lbl">'+d+'</div>';});
+      html += '</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:10px">';
+      cd.v2.slice(0,7).forEach(function(v,i){html+='<input class="ed-chart-input" type="number" value="'+v+'" oninput="luChart(\'v2\','+i+',this.value)">';});
+      html += '</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px">';
+      days.slice(7).forEach(function(d){html+='<div class="ed-chart-lbl">'+d+'</div>';});
+      html += '</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:16px">';
+      cd.v2.slice(7).forEach(function(v,i){html+='<input class="ed-chart-input" type="number" value="'+v+'" oninput="luChart(\'v2\','+(i+7)+',this.value)">';});
+      html += '</div></div><div class="ed-div"></div>';
+      html += '<div class="ed-grp"><div class="ed-grp-title">Y-Axis Max</div>';
+      html += '<div class="ed-fld"><div class="ed-lbl">Max GMV value (e.g. 200000)</div>';
+      html += '<input class="ed-input" type="number" value="'+cd.max+'" oninput="luChartMax(this.value)">';
+      html += '<div class="ed-hint">Set ~10% above your peak GMV value</div></div></div>';
+    }
+
+  } else if (ET === 'skus') {
+    var skus = B.skus[EP] || [];
+    var isQ = ['blinkit','zepto','instamart'].indexOf(EP) >= 0;
+    var mhint = isQ ? 'Fill rate e.g. 96%' : (EP==='flipkart' ? 'ROAS e.g. 4.2×' : 'ACoS e.g. 18.4%');
+    html = '<div class="ed-grp"><div class="ed-grp-title">SKUs — '+pn+'</div>';
+    html += '<div class="ed-hint" style="margin-bottom:12px">Metric for this platform: '+mhint+'</div>';
+    skus.forEach(function(s,i) {
+      html += '<div class="ed-item-hdr">SKU '+(i+1)+'</div>';
+      html += '<div class="ed-row2">';
+      html += '<div class="ed-fld"><div class="ed-lbl">SKU Name</div><input class="ed-input" value="'+s.nm+'" oninput="luSKU('+i+',\'nm\',this.value)"></div>';
+      html += '<div class="ed-fld"><div class="ed-lbl">Metric Value</div><input class="ed-input" value="'+s.m+'" oninput="luSKU('+i+',\'m\',this.value)"></div>';
+      html += '</div><div class="ed-row2">';
+      html += '<div class="ed-fld"><div class="ed-lbl">Metric Colour</div><select class="ed-sel" onchange="luSKU('+i+',\'mc\',this.value)">';
+      ['ok','warn','bad'].forEach(function(o){html+='<option value="'+o+'"'+(s.mc===o?' selected':'')+'>'+o+'</option>';});
+      html += '</select><div class="ed-hint">ok=green · warn=amber · bad=red</div></div>';
+      html += '<div class="ed-fld"><div class="ed-lbl">Status Label</div><input class="ed-input" value="'+s.sl+'" oninput="luSKU('+i+',\'sl\',this.value)"></div>';
+      html += '</div><div class="ed-row2">';
+      html += '<div class="ed-fld"><div class="ed-lbl">Pill Colour</div><select class="ed-sel" onchange="luSKU('+i+',\'s\',this.value)">';
+      [['g','green'],['w','amber'],['r','red'],['p','purple']].forEach(function(o){html+='<option value="'+o[0]+'"'+(s.s===o[0]?' selected':'')+'>'+o[1]+'</option>';});
+      html += '</select></div></div>';
+      if (i < skus.length-1) html += '<div class="ed-div"></div>';
+    });
+    html += '</div>';
+
+  } else if (ET === 'narrative') {
+    var n = B.narrative;
+    html = '<div class="ed-grp"><div class="ed-grp-title">AI Narrative — '+bn+'</div>';
+    html += '<div class="ed-hint" style="margin-bottom:12px">Use &lt;strong&gt;, &lt;span class="fg"&gt;green&lt;/span&gt;, &lt;span class="fr"&gt;red&lt;/span&gt;, &lt;span class="fa"&gt;amber&lt;/span&gt;</div>';
+    html += '<div class="ed-item-hdr">Monday Morning Brief</div>';
+    html += '<div class="ed-row1"><textarea class="ed-textarea" oninput="luNarr(\'mon\',this.value)">'+n.mon+'</textarea></div>';
+    html += '<div class="ed-div"></div><div class="ed-item-hdr">Sunday Brief</div>';
+    html += '<div class="ed-row1"><textarea class="ed-textarea" oninput="luNarr(\'sun\',this.value)">'+n.sun+'</textarea></div>';
+    html += '<div class="ed-div"></div><div class="ed-item-hdr">All Other Days</div>';
+    html += '<div class="ed-row1"><textarea class="ed-textarea" oninput="luNarr(\'def\',this.value)">'+n.def+'</textarea></div></div>';
+
+  } else if (ET === 'anomalies') {
+    html = '<div class="ed-grp"><div class="ed-grp-title">Anomalies — '+bn+'</div>';
+    B.anomalies.forEach(function(a,i) {
+      html += '<div class="ed-item-hdr">Anomaly '+(i+1)+'</div>';
+      html += '<div class="ed-row2">';
+      html += '<div class="ed-fld"><div class="ed-lbl">Type</div><select class="ed-sel" onchange="luAnom('+i+',\'type\',this.value)">';
+      ['cross','alert','opp','warn'].forEach(function(o){html+='<option value="'+o+'"'+(a.type===o?' selected':'')+'>'+o+'</option>';});
+      html += '</select></div>';
+      html += '<div class="ed-fld"><div class="ed-lbl">Badge Label</div><input class="ed-input" value="'+a.label+'" oninput="luAnom('+i+',\'label\',this.value)"></div></div>';
+      html += '<div class="ed-row1"><div class="ed-fld"><div class="ed-lbl">Platforms (comma-separated)</div>';
+      html += '<input class="ed-input" value="'+a.platforms.join(', ')+'" oninput="luAnomPlats('+i+',this.value)"></div></div>';
+      html += '<div class="ed-row1"><div class="ed-fld"><div class="ed-lbl">Insight Text</div>';
+      html += '<textarea class="ed-textarea" style="min-height:60px" oninput="luAnom('+i+',\'text\',this.value)">'+a.text+'</textarea></div></div>';
+      html += '<div class="ed-row1"><div class="ed-fld"><div class="ed-lbl">Recommended Action</div>';
+      html += '<textarea class="ed-textarea" style="min-height:50px" oninput="luAnom('+i+',\'action\',this.value)">'+a.action+'</textarea></div></div>';
+      if (i < B.anomalies.length-1) html += '<div class="ed-div"></div>';
+    });
+    html += '</div>';
+
+  } else if (ET === 'competitors') {
+    html = '<div class="ed-grp"><div class="ed-grp-title">Competitor Signals — '+bn+'</div>';
+    B.competitors.forEach(function(c,i) {
+      html += '<div class="ed-item-hdr">Competitor '+(i+1)+'</div>';
+      html += '<div class="ed-row2">';
+      html += '<div class="ed-fld"><div class="ed-lbl">Brand Name</div><input class="ed-input" value="'+c.brand+'" oninput="luComp('+i+',\'brand\',this.value)"></div>';
+      html += '<div class="ed-fld"><div class="ed-lbl">SKU / Product</div><input class="ed-input" value="'+c.sku.replace(/"/g,'&quot;')+'" oninput="luComp('+i+',\'sku\',this.value)"></div></div>';
+      html += '<div class="ed-row2">';
+      html += '<div class="ed-fld"><div class="ed-lbl">Price Movement</div><input class="ed-input" value="'+c.delta+'" oninput="luComp('+i+',\'delta\',this.value)"><div class="ed-hint">e.g. ▼ ₹30 or ▲ ₹40</div></div>';
+      html += '<div class="ed-fld"><div class="ed-lbl">Direction</div><select class="ed-sel" onchange="luComp('+i+',\'dc\',this.value)">';
+      html += '<option value="dn"'+(c.dc==='dn'?' selected':'')+'>dn — red (cheaper)</option>';
+      html += '<option value="up"'+(c.dc==='up'?' selected':'')+'>up — green (pricier)</option>';
+      html += '</select></div></div>';
+      html += '<div class="ed-row1"><div class="ed-fld"><div class="ed-lbl">Impact Statement</div>';
+      html += '<textarea class="ed-textarea" style="min-height:55px" oninput="luComp('+i+',\'impact\',this.value)">'+c.impact+'</textarea></div></div>';
+      if (i < B.competitors.length-1) html += '<div class="ed-div"></div>';
+    });
+    html += '</div>';
+  }
+
+  document.getElementById('edBody').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════
+// LIVE UPDATERS
+// ═══════════════════════════════════════════════
+function luKPI(i,f,v){BRANDS[EB].kpis[EP][i][f]=v;if(EB===AB&&EP===AP)renderKPIs(BRANDS[AB]);}
+function luChart(s,i,v){BRANDS[EB].charts[EP][s][i]=Number(v)||0;if(EB===AB&&EP===AP)renderChart(BRANDS[AB]);}
+function luChartMax(v){BRANDS[EB].charts[EP].max=Number(v)||200000;if(EB===AB&&EP===AP)renderChart(BRANDS[AB]);}
+function luSKU(i,f,v){BRANDS[EB].skus[EP][i][f]=v;if(EB===AB&&EP===AP)renderSKUs(BRANDS[AB]);}
+function luNarr(k,v){BRANDS[EB].narrative[k]=v;if(EB===AB){var nk=getNarrKey();if(k===nk)document.getElementById('narrativeText').innerHTML=v;}}
+function luAnom(i,f,v){BRANDS[EB].anomalies[i][f]=v;if(EB===AB)renderAnomalies(BRANDS[AB]);}
+function luAnomPlats(i,v){BRANDS[EB].anomalies[i].platforms=v.split(',').map(function(s){return s.trim().toUpperCase();});if(EB===AB)renderAnomalies(BRANDS[AB]);}
+function luComp(i,f,v){BRANDS[EB].competitors[i][f]=v;if(EB===AB)renderCompetitors(BRANDS[AB]);}
+
+function showToast(msg){var t=document.createElement('div');t.className='toast';t.textContent='✓ '+msg;document.body.appendChild(t);setTimeout(function(){t.classList.add('show');},10);setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove();},300);},2200);}
+
+init();
+</script>
+</body>
+</html>
